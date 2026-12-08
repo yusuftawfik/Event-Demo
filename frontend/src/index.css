@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens extracted from the Figma file "cic-event-app".
+ * Tailwind v4 turns each variable below into utility classes, e.g.
+ *   --color-brand      -> bg-brand, text-brand
+ *   --radius-card      -> rounded-card
+ *   --shadow-lip       -> shadow-lip
+ *   --text-banner      -> text-banner
+ * More tokens are added here as each screen is built.
+ */
+@theme {
+  /* Font: Nunito (ExtraBold 800 for titles/buttons, Bold 700 for field text) */
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  /* Font for the "Search Zone" card title: JetBrains Mono ExtraBold */
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Colors */
+  --color-brand: #960002; /* banner buttons, header titles */
+  --color-brand-dark: #6b0001; /* the darker "lip" under banner buttons */
+  --color-brand-deep: #470001; /* underside of a solved map node */
+  --color-surface: #f0f0f0; /* header pill and text-field background */
+  --color-ink: #000000; /* labels and body text */
+  --color-muted: #6e6e6e; /* placeholder text */
+  --color-locked: #b0b0b0; /* locked map nodes, dashed mascot border */
+  --color-locked-dark: #8f8f8f; /* underside of a locked map node */
+  --color-trail: #9a9a9a; /* dashed trail between map nodes, mascot label */
+  --color-zone: #d9d9d9; /* background behind the Search Zone picture */
+  --color-avatar: #4d4d4d; /* avatar placeholder circles */
+  --color-accent-pink: #ff7a7d; /* the "#25" rank number in the game header */
+
+  /* Corner radii */
+  --radius-card: 18px; /* banners, buttons, text fields */
+  --radius-pill: 25px; /* header pill, panels, bottom nav */
+  --radius-tile: 15px; /* bottom nav icon tiles */
+  --radius-badge: 26px; /* "Leader" badge */
+  --radius-mascot: 22px; /* mascot placeholder box */
+
+  /* The flat 4px "lip" shadow used across the design */
+  --shadow-lip: 0 4px 0 0 rgb(0 0 0 / 0.25);
+  --shadow-lip-brand: 0 4px 0 0 #6b0001;
+  --shadow-badge: 1px 2px 0 0 rgb(0 0 0 / 0.25);
+  --shadow-card: 0 14px 20px -2px rgb(0 0 0 / 0.18), 0 4px 0 0 rgb(0 0 0 / 0.25); /* Search Zone card */
+
+  /* Type sizes (Figma uses "normal" line height everywhere) */
+  --text-title: 26px; /* header title */
+  --text-title--line-height: normal;
+  --text-banner: 32px; /* banner / big button text */
+  --text-banner--line-height: normal;
+  --text-label: 20px; /* field labels */
+  --text-label--line-height: normal;
+  --text-field: 18px; /* text inside fields */
+  --text-field--line-height: normal;
+  --text-rank: 24px; /* rank number in the header */
+  --text-rank--line-height: normal;
+  --text-section: 22px; /* panel titles such as "Members" */
+  --text-section--line-height: normal;
+  --text-badge: 12px; /* "Leader" badge */
+  --text-badge--line-height: normal;
+  --text-micro: 11px; /* "Mascot" label */
+  --text-micro--line-height: normal;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}

@@ -1,0 +1,21 @@
+# Builds and runs the Java backend on Vercel (Container runtime).
+# Vercel picks this file up because it is named Dockerfile.vercel and sits in the backend folder.
+
+# --- Step 1: build the jar file with Maven ---
+FROM maven:3.9-eclipse-temurin-21 AS build
+WORKDIR /app
+COPY pom.xml .
+RUN mvn -q -B dependency:go-offline
+COPY src ./src
+RUN mvn -q -B -DskipTests package
+
+# --- Step 2: a small image that only runs the jar ---
+FROM eclipse-temurin:21-jre
+WORKDIR /app
+COPY --from=build /app/target/*.jar app.jar
+
+# Vercel tells the app which port to listen on through PORT (application.yml reads it).
+# The memory limit keeps the JVM inside the container's memory.
+ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75"
+EXPOSE 8080
+CMD ["java", "-jar", "app.jar"]

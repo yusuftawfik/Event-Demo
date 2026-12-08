@@ -1,0 +1,50 @@
+server:
+  # Hosting platforms (such as Vercel) tell the app which port to use through the PORT variable.
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: riddle-event
+
+  # Default: zero-setup file-backed H2 (data kept in backend/data/), used on your own computer.
+  # When hosted (for example on Vercel, whose containers have no permanent disk), set these three
+  # variables to point at a PostgreSQL database instead:
+  #   JDBC_DATABASE_URL = jdbc:postgresql://HOST/DATABASE?sslmode=require
+  #   DB_USER           = the database user
+  #   DB_PASSWORD       = the database password
+  datasource:
+    url: ${JDBC_DATABASE_URL:jdbc:h2:file:./data/riddle;AUTO_SERVER=TRUE}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
+    hikari:
+      # Hosted containers can run several copies at once, so keep each copy's pool small.
+      maximum-pool-size: ${DB_POOL_SIZE:3}
+
+  # To use PostgreSQL instead, replace the datasource block above with:
+  # datasource:
+  #   url: jdbc:postgresql://localhost:5432/riddle
+  #   username: postgres
+  #   password: your-password
+  #   driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    # Run data.sql only after Hibernate has created the tables
+    defer-datasource-initialization: true
+
+  sql:
+    init:
+      mode: always
+
+app:
+  jwt:
+    # Must be at least 32 characters. Override with the JWT_SECRET environment variable for the event.
+    secret: ${JWT_SECRET:change-me-before-the-event-use-a-long-random-string}
+    expiration-hours: 12
+
+  dev-tools:
+    # TESTING ONLY: lets a player restart their team's progress (POST /api/dev/reset-progress).
+    # SET THIS TO false (or start the backend with DEV_TOOLS=false) BEFORE THE REAL EVENT.
+    enabled: ${DEV_TOOLS:true}

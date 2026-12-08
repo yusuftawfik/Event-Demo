@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Frontend build output
+frontend/dist/
+
+# Backend build output
+backend/target/
+
+# File-backed H2 database (backend/data/, or ./data when run from the repo root)
+backend/data/
+/data/
+
+# Built React assets copied into Spring's static folder by build-event
+# (keep the folder itself tracked through .gitkeep)
+backend/src/main/resources/static/*
+!backend/src/main/resources/static/.gitkeep
+
+# Logs and local env files
+*.log
+.env
+.env.*
+# ...except this one: it only holds the harmless setting that makes the hosted app refresh by polling
+!.env.production
